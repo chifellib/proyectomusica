@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Contenido</title>
+<link rel="stylesheet" href="framecss.css">
+</head>
+<body class="pagina-contenido">
+
+    <h1 class="titulo-principal">CONTENIDO PRINCIPAL</h1>
+
+    <!-- 1. Caja de texto (INPUT) -->
+    <div class="seccion">
+        <h2>1. Caja de texto (INPUT)</h2>
+        <label for="nombre">Escribe tu nombre:</label>
+        <input type="text" id="nombre" placeholder="Escribe aquí">
+        <button type="button" onclick="mostrarNombre()">Mostrar</button>
+        <div id="resNombre" class="caja-resultado oculto"></div>
+    </div>
+
+    <!-- 2. Selección de música (RADIO) -->
+    <div class="seccion">
+        <h2>2. Selección de música (RADIO)</h2>
+        <p>Selecciona tu género musical favorito:</p>
+        <label><input type="radio" name="generoRadio" value="Rock" onchange="mostrarRadio(this.value)"> Rock</label>
+        <label><input type="radio" name="generoRadio" value="Pop" onchange="mostrarRadio(this.value)"> Pop</label>
+        <label><input type="radio" name="generoRadio" value="Reggaetón" onchange="mostrarRadio(this.value)"> Reggaetón</label>
+        <label><input type="radio" name="generoRadio" value="Clásica" onchange="mostrarRadio(this.value)"> Clásica</label>
+        <div id="resRadio" class="caja-resultado oculto"></div>
+    </div>
+
+    <!-- 3. Lista desplegable (SELECT - OPTION) -->
+    <div class="seccion">
+        <h2>3. Lista desplegable (SELECT - OPTION)</h2>
+        <label for="selectMusica">Selecciona un tipo de música:</label>
+        <select id="selectMusica" onchange="mostrarVideoMusica()">
+            <option value="">Selecciona una opción</option>
+            <option value="rock">Rock</option>
+            <option value="pop">Pop</option>
+            <option value="reggaeton">Reggaetón</option>
+            <option value="clasica">Clásica</option>
+        </select>
+
+        <div id="resSelect" class="caja-resultado oculto">
+            <p id="textoMusica" class="sin-margen-arriba"></p>
+            <a id="linkMiniatura" class="preview-youtube" href="#" target="_blank">
+                <img id="imgVideoMusica" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Miniatura del video">
+                <span class="boton-play">▶</span>
+            </a>
+            <br>
+            <a id="linkMusica" class="btn-video" href="#" target="_blank">Ir al video en YouTube</a>
+        </div>
+    </div>
+
+    <!-- 4. Multimedia (AUDIO y VIDEO) -->
+    <div class="seccion">
+        <h2>4. Multimedia (AUDIO y VIDEO)</h2>
+        <p>Reproductor de música:</p>
+        <audio controls class="reproductor-audio">
+            <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+            Tu navegador no soporta audio.
+        </audio>
+        <p class="nota-audio">Utiliza los controles para reproducir, pausar y ajustar el volumen.</p>
+
+        <p class="subtitulo-video">Reproductor de video:</p>
+        <video controls class="reproductor-video">
+            <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+            Tu navegador no soporta video.
+        </video>
+    </div>
+
+    <!-- 5. Creación dinámica de tablas -->
+    <div class="seccion">
+        <h2>5. Creación dinámica de tablas</h2>
+        <p>Ingresa las características de la tabla que deseas crear:</p>
+
+        <div class="campo-tabla">
+            <label for="filas">Número de filas:</label>
+            <input type="number" id="filas" value="3" min="1" max="15" class="input-corto">
+        </div>
+        <div class="campo-tabla">
+            <label for="columnas">Número de columnas:</label>
+            <input type="number" id="columnas" value="3" min="1" max="12" class="input-corto">
+        </div>
+        <div class="campo-tabla">
+            <label for="grosorBorde">Borde (px):</label>
+            <input type="number" id="grosorBorde" value="2" min="0" max="10" class="input-corto">
+        </div>
+        <div class="campo-tabla">
+            <label for="estiloBorde">Estilo:</label>
+            <select id="estiloBorde">
+                <option value="solid">Sólido</option>
+                <option value="dashed">Guiones</option>
+                <option value="dotted">Punteado</option>
+                <option value="double">Doble</option>
+            </select>
+        </div>
+        <div class="campo-tabla">
+            <label for="colorBorde">Color borde:</label>
+            <input type="color" id="colorBorde" value="#2b6cb0">
+        </div>
+
+        <br>
+        <button type="button" onclick="crearTabla()">Crear Tabla</button>
+
+        <div id="resInfoTabla" class="caja-resultado oculto"></div>
+        <div id="contenedorTabla" class="contenedor-tabla"></div>
+    </div>
+
+    <!-- 6. Base de Datos Musical (CRUD con SQLite) -->
+    <div class="seccion" id="seccionCrud">
+        <h2>6. Catálogo Musical (CRUD conectado a SQLite)</h2>
+        <p>Agrega, edita o elimina canciones. Todos los cambios se guardan directamente en <strong>musica.db</strong>.</p>
+
+        <form id="formCancion" onsubmit="guardarCancion(event)">
+            <input type="hidden" id="cancionId">
+
+            <div class="grid-crud">
+                <div class="campo-crud">
+                    <label for="crudGenero">Género:</label>
+                    <input type="text" id="crudGenero" list="listaGeneros" placeholder="Ej. Rock" required>
+                    <datalist id="listaGeneros">
+                        <option value="Rock">
+                        <option value="Pop">
+                        <option value="Reggaetón">
+                        <option value="Música Clásica">
+                    </datalist>
+                </div>
+
+                <div class="campo-crud">
+                    <label for="crudCancion">Canción / Obra:</label>
+                    <input type="text" id="crudCancion" placeholder="Nombre de la canción" required>
+                </div>
+
+                <div class="campo-crud">
+                    <label for="crudAutor">Autor / Intérprete:</label>
+                    <input type="text" id="crudAutor" placeholder="Artista o banda" required>
+                </div>
+
+                <div class="campo-crud">
+                    <label for="crudCompositores">Compositor(es):</label>
+                    <input type="text" id="crudCompositores" placeholder="Nombres de compositores" required>
+                </div>
+
+                <div class="campo-crud">
+                    <label for="crudFecha">Fecha de lanzamiento:</label>
+                    <input type="text" id="crudFecha" placeholder="Ej. 2000-06-26 o 1905" required>
+                </div>
+
+                <div class="campo-crud">
+                    <label for="crudAlbum">Álbum / Obra mayor:</label>
+                    <input type="text" id="crudAlbum" placeholder="Nombre del álbum" required>
+                </div>
+
+                <div class="campo-crud">
+                    <label for="crudReproducciones">Reproducciones (Spotify):</label>
+                    <input type="text" id="crudReproducciones" placeholder="Ej. 4.115.000.000" required>
+                </div>
+            </div>
+
+            <div class="acciones-form">
+                <button type="submit" id="btnGuardarCrud">Agregar canción</button>
+                <button type="button" id="btnCancelarCrud" class="btn-secundario oculto" onclick="cancelarEdicion()">Cancelar edición</button>
+            </div>
+        </form>
+
+        <div id="mensajeCrud" class="caja-resultado oculto"></div>
+
+        <div class="contenedor-tabla">
+            <table class="tabla-bd">
+                <thead>
+                    <tr>
+                        <th>Género</th>
+                        <th>Canción / Obra</th>
+                        <th>Autor / Intérprete</th>
+                        <th>Compositor(es)</th>
+                        <th>Fecha de lanzamiento</th>
+                        <th>Álbum / Obra mayor</th>
+                        <th>Reproducciones (Spotify)</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="cuerpoTablaBD">
+                    <tr>
+                        <td colspan="8">Cargando datos desde SQLite...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+   <!-- 7. Imagen de Rock con texto alrededor y Zoom -->
+    <div class="seccion">
+        <h2>7. Imagen de Rock con texto alrededor</h2>
+        <p>A continuación, se muestra la imagen rodeada de texto informativo sobre la historia de este gran género musical:</p>
+        
+        <div class="bloque-texto-alrededor">
+            <div class="contenedor-zoom float-izquierda">
+                <img src="Rock.png" alt="Música Rock" class="imagen-zoom">
+            </div>
+            
+            <p class="texto-historia">
+                El rock es un género musical de ritmo marcado, derivado de una gran mezcla de diversos estilos de música folclórica estadounidense y popularizado a partir de la década de 1950. Con el tiempo, se convirtió en un fenómeno cultural y social de escala global, marcando a generaciones enteras con su energía, rebeldía y virtuosismo. Grandes bandas y solistas han redefinido el sonido del mundo, experimentando con guitarras eléctricas amplificadas, bajos, baterías y voces potentes.
+            </p>
+            
+            <p class="texto-historia">
+                En la imagen podemos observar a algunos de sus exponentes más icónicos de diferentes épocas y estilos, como el influyente Kurt Cobain (líder de Nirvana), los legendarios Slash y Axl Rose de Guns N' Roses, y al inigualable Freddie Mercury, la voz histórica de Queen. Cada uno de estos artistas revolucionó los escenarios y dejó una huella imborrable en la historia de la música universal, inspirando a millones de jóvenes a expresarse a través del arte y la música de manera libre y enérgica.
+            </p>
+            <div class="limpiar-float"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
