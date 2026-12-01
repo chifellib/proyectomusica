@@ -1,0 +1,452 @@
+* {
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* ===== Estructura principal (frame.html) ===== */
+body.layout-principal {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    height: 100vh;
+}
+
+.tabla-frames {
+    width: 100%;
+    height: 100vh;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+.tabla-frames td {
+    padding: 0;
+    border: 2px solid #cbd5e0;
+    vertical-align: top;
+}
+
+.celda-menu {
+    width: 210px;
+}
+
+.celda-titulo {
+    height: 105px;
+}
+
+.celda-contenido {
+    height: calc(100vh - 105px);
+}
+
+#frame-1 {
+    width: 100%;
+    height: 100vh;
+    border: none;
+    display: block;
+}
+
+#frame-2 {
+    width: 100%;
+    height: 105px;
+    border: none;
+    display: block;
+}
+
+#frame-3 {
+    width: 100%;
+    height: calc(100vh - 109px);
+    border: none;
+    display: block;
+}
+
+/* ===== Menú izquierdo (menu.html) ===== */
+body.pagina-menu {
+    margin: 0;
+    padding: 20px 15px;
+    background-color: #1e3a5f;
+    color: #ffffff;
+}
+
+.pagina-menu h1 {
+    text-align: center;
+    margin-top: 0;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #4fd1c5;
+    letter-spacing: 1px;
+    font-size: 1.5rem;
+}
+
+.pagina-menu a {
+    display: block;
+    color: #ffffff;
+    background-color: #2b4c7e;
+    text-decoration: none;
+    padding: 10px 12px;
+    margin-bottom: 10px;
+    border-radius: 6px;
+    font-weight: 500;
+    transition: background-color 0.25s, transform 0.2s;
+}
+
+.pagina-menu a:hover {
+    background-color: #3182ce;
+    transform: translateX(4px);
+}
+
+/* ===== Título superior con banner (titulo.html) ===== */
+body.pagina-titulo {
+    margin: 0;
+    padding: 0 25px;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #2d1e2f;
+    color: #ffffff;
+    transition: background-color 0.6s ease;
+}
+
+.banner-texto h1 {
+    margin: 0;
+    font-size: 1.55rem;
+    letter-spacing: 1px;
+}
+
+.banner-texto p {
+    margin: 4px 0 0;
+    font-size: 0.9rem;
+    color: #bee3f8;
+}
+
+.banner-reloj {
+    background: rgba(255, 255, 255, 0.15);
+    padding: 8px 14px;
+    border-radius: 8px;
+    text-align: right;
+    font-size: 0.85rem;
+}
+
+#hora {
+    font-size: 1.15rem;
+    font-weight: bold;
+    color: #4fd1c5;
+}
+
+/* ===== Contenido derecho (contenido.html) ===== */
+body.pagina-contenido {
+    margin: 0;
+    padding: 20px 30px;
+    background-color: #f4f7fa;
+    color: #2d3748;
+}
+
+.titulo-principal {
+    text-align: center;
+    color: #1e3a5f;
+    margin-top: 0;
+    margin-bottom: 20px;
+    font-size: 1.5rem;
+}
+
+.seccion {
+    background-color: #ffffff;
+    padding: 18px 22px;
+    margin-bottom: 18px;
+    border-radius: 8px;
+    border-left: 4px solid #2b6cb0;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+}
+
+.seccion h2 {
+    margin-top: 0;
+    color: #1e3a5f;
+    font-size: 1.17rem;
+}
+
+input[type="text"],
+input[type="number"],
+input[type="color"],
+select {
+    padding: 6px 10px;
+    border: 1px solid #cbd5e0;
+    border-radius: 5px;
+    font-size: 0.95rem;
+    margin: 4px 8px 4px 0;
+}
+
+button, .btn-video {
+    background-color: #2b6cb0;
+    color: #ffffff;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-block;
+    margin-top: 8px;
+}
+
+button:hover, .btn-video:hover {
+    background-color: #1e4e8c;
+}
+
+.caja-resultado {
+    margin-top: 12px;
+    padding: 12px;
+    background-color: #ebf8ff;
+    border: 1px solid #90cdf4;
+    border-radius: 6px;
+}
+
+.campo-tabla {
+    display: inline-block;
+    margin-right: 15px;
+    margin-bottom: 10px;
+}
+
+/* ===== Clases auxiliares ===== */
+.oculto {
+    display: none;
+}
+
+.sin-margen-arriba {
+    margin-top: 0;
+}
+
+.img-genero {
+    display: block;
+    margin-top: 12px;
+    max-width: 380px;
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18);
+}
+
+.bloque-youtube {
+    margin-top: 12px;
+}
+
+.visor-video {
+    width: 450px;
+    height: 255px;
+    max-width: 100%;
+    border: none;
+    border-radius: 8px;
+}
+
+.reproductor-audio {
+    width: 100%;
+    max-width: 450px;
+}
+
+.nota-audio {
+    font-size: 0.9rem;
+    color: #4a5568;
+}
+
+.subtitulo-video {
+    margin-top: 16px;
+}
+
+.reproductor-video {
+    width: 450px;
+    max-width: 100%;
+    border-radius: 6px;
+    background: #000000;
+}
+
+.input-corto {
+    width: 70px;
+}
+
+.contenedor-tabla {
+    margin-top: 15px;
+    overflow-x: auto;
+}
+
+/* ===== Vista previa de videos de YouTube (sin Error 153) ===== */
+.preview-youtube {
+    position: relative;
+    display: inline-block;
+    margin-top: 10px;
+    max-width: 420px;
+    width: 100%;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+}
+
+.preview-youtube img {
+    display: block;
+    width: 100%;
+    height: auto;
+    transition: transform 0.25s ease, filter 0.25s ease;
+}
+
+.preview-youtube:hover img {
+    transform: scale(1.03);
+    filter: brightness(0.85);
+}
+
+.boton-play {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 64px;
+    height: 44px;
+    background-color: rgba(255, 0, 0, 0.9);
+    color: #ffffff;
+    font-size: 22px;
+    line-height: 44px;
+    text-align: center;
+    border-radius: 10px;
+    pointer-events: none;
+}
+
+/* ===== Estilos CRUD SQLite (Sección 6) ===== */
+.grid-crud {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 10px 14px;
+    margin-bottom: 10px;
+}
+
+.campo-crud label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #1e3a5f;
+    margin-bottom: 3px;
+}
+
+.campo-crud input {
+    width: 100%;
+    margin: 0;
+}
+
+.acciones-form {
+    margin-top: 8px;
+}
+
+.btn-secundario {
+    background-color: #718096;
+    margin-left: 8px;
+}
+
+.btn-secundario:hover {
+    background-color: #4a5568;
+}
+
+.tabla-bd {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+    background-color: #ffffff;
+}
+
+.tabla-bd th {
+    background-color: #1e466e;
+    color: #ffffff;
+    padding: 10px 8px;
+    text-align: center;
+    border: 1px solid #cbd5e0;
+}
+
+.tabla-bd td {
+    padding: 8px;
+    border: 1px solid #cbd5e0;
+    vertical-align: middle;
+}
+
+.tabla-bd tbody tr:nth-child(even) {
+    background-color: #f7fafc;
+}
+
+.tabla-bd tbody tr:hover {
+    background-color: #ebf8ff;
+}
+
+.celda-centro {
+    text-align: center;
+    white-space: nowrap;
+}
+
+.celda-derecha {
+    text-align: right;
+    white-space: nowrap;
+}
+
+.celda-acciones {
+    text-align: center;
+    white-space: nowrap;
+}
+
+.btn-editar,
+.btn-eliminar {
+    margin-top: 0;
+    padding: 5px 10px;
+    font-size: 0.8rem;
+}
+
+.btn-editar {
+    background-color: #2b6cb0;
+    margin-right: 4px;
+}
+
+.btn-editar:hover {
+    background-color: #1e4e8c;
+}
+
+.btn-eliminar {
+    background-color: #c53030;
+}
+
+.btn-eliminar:hover {
+    background-color: #9b2c2c;
+}
+
+/* ===== Efecto Zoom e Imagen con texto alrededor (Sección 7) ===== */
+.bloque-texto-alrededor {
+    margin-top: 15px;
+}
+
+.contenedor-zoom {
+    overflow: hidden;
+    border-radius: 8px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+    transition: transform 0.4s ease;
+}
+
+.float-izquierda {
+    float: left;
+    width: 100%;
+    max-width: 380px;
+    margin-right: 20px;
+    margin-bottom: 15px;
+}
+
+.imagen-zoom {
+    display: block;
+    width: 100%;
+    height: auto;
+    transition: transform 0.4s ease;
+    cursor: zoom-in;
+}
+
+.contenedor-zoom:hover .imagen-zoom {
+    transform: scale(1.18);
+}
+
+.texto-historia {
+    line-height: 1.6;
+    margin-top: 0;
+    margin-bottom: 15px;
+    text-align: justify;
+    font-size: 0.95rem;
+}
+
+.limpiar-float {
+    clear: both;
+}
